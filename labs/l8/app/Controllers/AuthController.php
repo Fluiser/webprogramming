@@ -65,6 +65,47 @@ class AuthController extends Controller {
         ]);
     }
 
+    public function recover(): void {
+        $error = "";
+        $message = "";
+        $token = trim($_GET["token"] ?? $_POST["token"] ?? "");
+
+        if ($_SERVER["REQUEST_METHOD"] === "POST") {
+            $action = $_POST["action"] ?? "";
+
+            if ($action === "request") {
+                $email = trim($_POST["email"] ?? "");
+                $user = $this->userModel->findByEmail($email);
+                if (!$user) {
+                    $error = "Пользователь с таким email не найден.";
+                } else {
+                    $newToken = bin2hex(random_bytes(16));
+                    $this->userModel->setResetToken((int)$user["id"], $newToken);
+                    $token = $newToken;
+                    $message = "Код восстановления создан. Введите новый пароль ниже.";
+                }
+            } elseif ($action === "reset") {
+                $newPass = $_POST["password"] ?? "";
+                $user = $this->userModel->findByToken($token);
+                if (!$user) {
+                    $error = "Недействительный токен восстановления.";
+                } elseif (strlen($newPass) < 4) {
+                    $error = "Пароль должен содержать минимум 4 символа.";
+                } else {
+                    $this->userModel->resetPassword((int)$user["id"], password_hash($newPass, PASSWORD_DEFAULT));
+                    $token = "";
+                    $message = "Пароль успешно обновлён. Теперь можно войти.";
+                }
+            }
+        }
+
+        $this->render("auth/recover", [
+            "pageTitle" => "Восстановление пароля",
+            "error" => $error,
+            "message" => $message,
+            "token" => $token
+        ]);
+    }
 
     public function logout(): void {
         session_destroy();
