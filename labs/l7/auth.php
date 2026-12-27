@@ -34,7 +34,6 @@ function renderNav(string $active = ""): void {
         "b.php" => "Страница B",
         "tasks.php" => "Задания 8.3.1",
         "groups.php" => "Группа (XLS)",
-        "gallery.php" => "Галерея",
         "setting.php" => "Настройки"
     ];
 
