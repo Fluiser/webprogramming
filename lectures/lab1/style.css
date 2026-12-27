@@ -1,0 +1,229 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;600&display=swap");
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #444;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.theme-btn {
+    margin-top: 1.5rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #444;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.title {
+    color: rgb(179, 131, 226);
+    font-size: 3rem;
+    text-align: center;
+    opacity: 0.4;
+}
+
+form {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+    width: 450px;
+}
+
+.input-row {
+    display: flex;
+    background-color: #fff;
+}
+
+.input {
+    border: none;
+    background: transparent;
+    color: #444;
+    font-size: 1.5rem;
+    padding: 1rem 1.5rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.input::placeholder {
+    color: #d5d5d5;
+}
+
+.category-select {
+    border: none;
+    border-left: 1px solid #e5e5e5;
+    background-color: #fff;
+    color: #666;
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 0 0.75rem;
+    cursor: pointer;
+}
+
+.todos {
+    background-color: #fff;
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+}
+
+.todos li {
+    border-top: 1px solid #e5e5e5;
+    cursor: grab;
+    font-size: 1.3rem;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.todos li.dragging {
+    opacity: 0.4;
+    cursor: grabbing;
+}
+
+.todos li.completed .todo-text {
+    color: #b6b6b6;
+    text-decoration: line-through;
+}
+
+.todos li.hidden {
+    display: none;
+}
+
+.todo-text {
+    flex: 1;
+    word-break: break-word;
+}
+
+.todo-category {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 12px;
+    background-color: rgba(179, 131, 226, 0.18);
+    color: rgb(135, 86, 184);
+    white-space: nowrap;
+}
+
+small {
+    color: #b5b5b5;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.edit-input {
+    width: 100%;
+    font-size: 1.3rem;
+    font-family: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    outline: 1px solid rgb(179, 131, 226);
+    padding: 0;
+}
+
+.filter-btn {
+    background: none;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    color: #888;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.5rem;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    border-top: 1px solid #e5e5e5;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* Тёмная тема */
+body.dark {
+    background-color: #1e1e24;
+    color: #e5e5e5;
+}
+
+body.dark .theme-btn,
+body.dark .input-row,
+body.dark .category-select,
+body.dark .controls,
+body.dark .todos {
+    background-color: #2b2b33;
+    color: #e5e5e5;
+}
+
+body.dark .input {
+    color: #e5e5e5;
+}
+
+body.dark .input::placeholder {
+    color: #777;
+}
+
+body.dark .theme-btn,
+body.dark .filter-btn {
+    border-color: #555;
+    color: #ccc;
+}
+
+body.dark .category-select,
+body.dark .controls,
+body.dark .todos li {
+    border-color: #3e3e4a;
+}
+
+body.dark .todo-category {
+    background-color: rgba(179, 131, 226, 0.25);
+    color: rgb(212, 180, 245);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+.todos li.adding {
+    animation: fadeIn 0.25s ease forwards;
+}
+
+.todos li.removing {
+    animation: fadeOut 0.25s ease forwards;
+    pointer-events: none;
+}

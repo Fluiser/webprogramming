@@ -1,0 +1,872 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.stage {
+    padding: 40px 20px;
+}
+
+.scene {
+    position: relative;
+    width: 460px;
+    height: 360px;
+    animation: sceneShake 12s linear infinite;
+}
+
+.hero {
+    position: absolute;
+    bottom: 20px;
+}
+
+.star {
+    display: block;
+    background-color: #ffffff;
+    clip-path: polygon(
+        50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+        50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+    );
+}
+
+.hulk {
+    left: 120px;
+    width: 240px;
+    height: 290px;
+    z-index: 1;
+}
+
+.hulk-head {
+    position: absolute;
+    top: 36px;
+    left: 92px;
+    width: 56px;
+    height: 54px;
+    background-color: #a3b80d;
+    border-radius: 10px 10px 4px 4px;
+    z-index: 3;
+}
+
+.hulk-hair {
+    position: absolute;
+    top: -6px;
+    left: 4px;
+    width: 48px;
+    height: 12px;
+    background-color: #154710;
+    border-radius: 8px 8px 2px 2px;
+}
+
+.hulk-brow {
+    position: absolute;
+    top: 14px;
+    left: 10px;
+    width: 36px;
+    height: 5px;
+    background-color: #154710;
+}
+
+.hulk-mouth {
+    position: absolute;
+    top: 28px;
+    left: 14px;
+    width: 28px;
+    height: 0;
+    background-color: #5c0c0c;
+    border-radius: 4px;
+    border-top: 0 solid #ffffff;
+    border-bottom: 0 solid #ffffff;
+    animation: hulkMouth 12s ease-in-out infinite;
+}
+
+.hulk-torso {
+    position: absolute;
+    top: 80px;
+    left: 40px;
+    width: 160px;
+    height: 148px;
+    background-color: #a3b80d;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.hulk-nipple {
+    position: absolute;
+    top: 52px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #7d8f08;
+}
+
+.hulk-nipple.left {
+    left: 40px;
+}
+
+.hulk-nipple.right {
+    right: 40px;
+}
+
+.hulk-navel {
+    position: absolute;
+    bottom: 24px;
+    left: 77px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #7d8f08;
+}
+
+.hulk-arm {
+    position: absolute;
+    top: 82px;
+    width: 112px;
+    height: 112px;
+    border: 34px solid #8ea109;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.hulk-arm-left {
+    left: -18px;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    transform-origin: 95px 65px;
+    transform: rotate(-118deg);
+    animation: hulkArmLeft 12s ease-in-out infinite;
+}
+
+.hulk-arm-right {
+    right: -18px;
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    transform-origin: 17px 65px;
+    transform: rotate(118deg);
+    animation: hulkArmRight 12s ease-in-out infinite;
+}
+
+.hulk-arm-left::after,
+.hulk-arm-right::after {
+    content: "";
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #8ea109;
+}
+
+.hulk-arm-left::after {
+    top: -26px;
+    right: -8px;
+}
+
+.hulk-arm-right::after {
+    top: -26px;
+    left: -8px;
+}
+
+.hulk-shorts {
+    position: absolute;
+    bottom: 34px;
+    left: 96px;
+    width: 48px;
+    height: 34px;
+    background-color: #5b2c91;
+    z-index: 2;
+}
+
+.hulk-shorts::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+    width: 16px;
+    height: 18px;
+    background-color: #ffffff;
+}
+
+.hulk-legs {
+    position: absolute;
+    bottom: 0;
+    left: 96px;
+    width: 48px;
+    height: 38px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.hulk-leg {
+    position: relative;
+    width: 12px;
+    height: 38px;
+    background-color: #8ea109;
+}
+
+.hulk-leg.left::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 5px;
+    background-color: #657505;
+}
+
+.hulk-leg.right::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 24px;
+    height: 5px;
+    background-color: #a3b80d;
+}
+
+.ironman {
+    left: 20px;
+    width: 100px;
+    height: 175px;
+    z-index: 2;
+    animation: ironmanHover 12s ease-in-out infinite;
+}
+
+.im-head {
+    position: absolute;
+    top: 0;
+    left: 39px;
+    width: 22px;
+    height: 30px;
+    background-color: #9c2d0f;
+    border-radius: 10px 10px 6px 6px;
+}
+
+.im-face {
+    position: absolute;
+    top: 5px;
+    left: 4px;
+    width: 14px;
+    height: 18px;
+    background-color: #e0ad2b;
+    border-radius: 5px;
+}
+
+.im-torso {
+    position: absolute;
+    top: 28px;
+    left: 15px;
+    width: 70px;
+    height: 62px;
+    background-color: #9c2d0f;
+    border-radius: 14px 14px 32px 32px;
+    z-index: 2;
+}
+
+.im-reactor {
+    position: absolute;
+    top: 16px;
+    left: 26px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 3px solid #f5cf58;
+    animation: reactorGlow 12s ease-in-out infinite;
+}
+
+.im-arm {
+    position: absolute;
+    top: 32px;
+    width: 14px;
+    height: 68px;
+    background-color: #e0ad2b;
+    border-radius: 8px;
+    z-index: 1;
+}
+
+.im-arm-left {
+    left: 6px;
+}
+
+.im-arm-right {
+    right: 6px;
+}
+
+.im-arm::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #9c2d0f;
+}
+
+.im-arm-left::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: -14px;
+    width: 26px;
+    height: 44px;
+    background-color: #822209;
+    border-radius: 26px 0 0 26px;
+}
+
+.im-legs {
+    position: absolute;
+    bottom: 0;
+    left: 32px;
+    width: 36px;
+    height: 92px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.im-leg {
+    position: relative;
+    width: 12px;
+    height: 92px;
+    background-color: #e0ad2b;
+}
+
+.im-leg::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -4px;
+    width: 20px;
+    height: 48px;
+    background-color: #9c2d0f;
+    border-radius: 4px 4px 0 0;
+}
+
+.im-flame {
+    position: absolute;
+    bottom: -22px;
+    left: 0;
+    width: 12px;
+    height: 24px;
+    background: linear-gradient(to bottom, #ffffff, #ffcc33, transparent);
+    border-radius: 0 0 50% 50%;
+    opacity: 0;
+    animation: thrusterFlame 12s ease-in-out infinite;
+}
+
+.thor {
+    left: 108px;
+    width: 120px;
+    height: 210px;
+    z-index: 3;
+}
+
+.thor-lightning {
+    position: absolute;
+    top: -70px;
+    left: 38px;
+    width: 44px;
+    height: 95px;
+    background-color: #ffe657;
+    clip-path: polygon(55% 0%, 15% 52%, 48% 52%, 30% 100%, 88% 42%, 54% 42%);
+    filter: drop-shadow(0 0 10px #5ec8ff);
+    opacity: 0;
+    z-index: 5;
+    animation: thorLightning 12s ease-in-out infinite;
+}
+
+.thor-cape {
+    position: absolute;
+    top: 46px;
+    left: 14px;
+    width: 92px;
+    height: 150px;
+    background-color: #a82115;
+    transform-origin: top center;
+    z-index: 0;
+    animation: thorCape 12s ease-in-out infinite;
+}
+
+.thor-head {
+    position: absolute;
+    top: 10px;
+    left: 47px;
+    width: 26px;
+    height: 30px;
+    background-color: #f3c4a7;
+    border-radius: 8px;
+    z-index: 3;
+}
+
+.thor-head::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -2px;
+    width: 30px;
+    height: 16px;
+    background-color: #8ba8b8;
+    border-radius: 12px 12px 2px 2px;
+}
+
+.thor-wing {
+    position: absolute;
+    top: -12px;
+    width: 12px;
+    height: 20px;
+    background-color: #8ba8b8;
+    border-radius: 2px 10px 2px 8px;
+}
+
+.thor-wing.left {
+    left: -8px;
+    transform: rotate(-18deg);
+}
+
+.thor-wing.right {
+    right: -8px;
+    transform: scaleX(-1) rotate(-18deg);
+}
+
+.thor-beard {
+    position: absolute;
+    bottom: -2px;
+    left: 1px;
+    width: 24px;
+    height: 14px;
+    background-color: #d9a426;
+    border-radius: 0 0 8px 8px;
+}
+
+.thor-torso {
+    position: absolute;
+    top: 38px;
+    left: 16px;
+    width: 88px;
+    height: 68px;
+    background-color: #144a75;
+    clip-path: polygon(0% 0%, 100% 0%, 74% 100%, 26% 100%);
+    z-index: 2;
+}
+
+.thor-disc {
+    position: absolute;
+    border-radius: 50%;
+    background-color: #8bb6d6;
+}
+
+.thor-disc.d1 {
+    top: 8px;
+    left: 20px;
+    width: 18px;
+    height: 18px;
+}
+
+.thor-disc.d2 {
+    top: 8px;
+    right: 20px;
+    width: 18px;
+    height: 18px;
+}
+
+.thor-disc.d3 {
+    top: 34px;
+    left: 28px;
+    width: 13px;
+    height: 13px;
+}
+
+.thor-disc.d4 {
+    top: 34px;
+    right: 28px;
+    width: 13px;
+    height: 13px;
+}
+
+.thor-arm {
+    position: absolute;
+    top: 40px;
+    width: 30px;
+    height: 82px;
+    border-radius: 16px;
+    z-index: 3;
+}
+
+.thor-arm-left {
+    left: -4px;
+    background-color: #f7c5a8;
+    transform-origin: 15px 14px;
+    animation: thorArmSwing 12s ease-in-out infinite;
+}
+
+.thor-arm-right {
+    right: -4px;
+    background-color: #f5c6e0;
+}
+
+.mjolnir {
+    position: absolute;
+    bottom: -36px;
+    left: 12px;
+    width: 6px;
+    height: 40px;
+    background-color: #6b4c35;
+}
+
+.mjolnir-head {
+    position: absolute;
+    bottom: -14px;
+    left: -13px;
+    width: 32px;
+    height: 22px;
+    background-color: #3a3a3a;
+    border-radius: 5px;
+}
+
+.thor-legs {
+    position: absolute;
+    bottom: 0;
+    left: 42px;
+    width: 36px;
+    height: 106px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+}
+
+.thor-leg {
+    position: relative;
+    width: 12px;
+    height: 106px;
+    background-color: #144a75;
+}
+
+.thor-leg::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 12px;
+    height: 60px;
+    background-color: #d99f2b;
+}
+
+.thor-leg.left::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 22px;
+    height: 4px;
+    background-color: #b57e1b;
+}
+
+.thor-leg.right::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 22px;
+    height: 4px;
+    background-color: #d99f2b;
+}
+
+.cap {
+    left: 312px;
+    width: 112px;
+    height: 190px;
+    z-index: 3;
+}
+
+.cap-head {
+    position: absolute;
+    top: 0;
+    left: 45px;
+    width: 22px;
+    height: 30px;
+    background-color: #3798db;
+    border-radius: 11px 11px 4px 4px;
+    z-index: 3;
+}
+
+.cap-a {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.cap-face {
+    position: absolute;
+    bottom: 0;
+    left: 2px;
+    width: 18px;
+    height: 14px;
+    background-color: #f2b8a0;
+    border-radius: 0 0 4px 4px;
+}
+
+.cap-torso {
+    position: absolute;
+    top: 28px;
+    left: 16px;
+    width: 80px;
+    height: 46px;
+    background-color: #3798db;
+    border-radius: 22px 22px 36px 36px;
+    z-index: 2;
+}
+
+.cap-star {
+    position: absolute;
+    top: 12px;
+    left: 31px;
+    width: 18px;
+    height: 18px;
+}
+
+.cap-belt {
+    position: absolute;
+    top: 72px;
+    left: 42px;
+    width: 28px;
+    height: 10px;
+    background: linear-gradient(to bottom, #ffffff 50%, #6e2611 50%);
+    z-index: 2;
+}
+
+.cap-arm {
+    position: absolute;
+    top: 32px;
+    width: 22px;
+    height: 76px;
+    background-color: #f5f2d0;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+.cap-arm-left {
+    left: 14px;
+}
+
+.cap-arm-right {
+    right: 14px;
+}
+
+.cap-arm::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 2px;
+    width: 18px;
+    height: 22px;
+    background-color: #a63a17;
+    border-radius: 0 0 6px 6px;
+}
+
+.cap-legs {
+    position: absolute;
+    bottom: 0;
+    left: 41px;
+    width: 30px;
+    height: 108px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cap-leg {
+    position: relative;
+    width: 10px;
+    height: 108px;
+    background-color: #3798db;
+}
+
+.cap-leg::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -3px;
+    width: 16px;
+    height: 30px;
+    background-color: #a63a17;
+}
+
+.cap-shield {
+    position: absolute;
+    top: 84px;
+    right: -12px;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background-color: #a63a17;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    animation: capShieldAction 12s ease-in-out infinite;
+}
+
+.shield-inner {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 7px solid #ffffff;
+    box-shadow: inset 0 0 0 8px #a63a17;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shield-inner::before {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #3798db;
+}
+
+.shield-star {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    z-index: 1;
+}
+
+@keyframes ironmanHover {
+    0%, 24%, 100% {
+        transform: translateY(0);
+    }
+    8%, 16% {
+        transform: translateY(-28px);
+    }
+}
+
+@keyframes reactorGlow {
+    0%, 24%, 100% {
+        box-shadow: 0 0 0 rgba(255, 235, 122, 0);
+    }
+    8%, 16% {
+        box-shadow: 0 0 18px 6px rgba(150, 235, 255, 0.95);
+    }
+}
+
+@keyframes thrusterFlame {
+    0%, 4%, 22%, 100% {
+        opacity: 0;
+        transform: scaleY(0.4);
+    }
+    9%, 16% {
+        opacity: 1;
+        transform: scaleY(1.2);
+    }
+}
+
+@keyframes thorArmSwing {
+    0%, 25%, 48%, 100% {
+        transform: rotate(0deg);
+    }
+    33%, 41% {
+        transform: rotate(155deg);
+    }
+}
+
+@keyframes thorLightning {
+    0%, 31%, 44%, 100% {
+        opacity: 0;
+    }
+    34%, 36%, 39%, 41% {
+        opacity: 1;
+    }
+    35%, 38% {
+        opacity: 0.25;
+    }
+}
+
+@keyframes thorCape {
+    0%, 25%, 48%, 100% {
+        transform: skewX(0deg);
+    }
+    34% {
+        transform: skewX(-6deg);
+    }
+    40% {
+        transform: skewX(5deg);
+    }
+}
+
+@keyframes capShieldAction {
+    0%, 50%, 73%, 100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    59% {
+        transform: translate(22px, -34px) rotate(360deg) scale(1.28);
+    }
+    66% {
+        transform: translate(18px, -28px) rotate(540deg) scale(1.2);
+    }
+}
+
+@keyframes hulkArmLeft {
+    0%, 74%, 98%, 100% {
+        transform: rotate(-118deg);
+    }
+    80%, 92% {
+        transform: rotate(18deg);
+    }
+}
+
+@keyframes hulkArmRight {
+    0%, 74%, 98%, 100% {
+        transform: rotate(118deg);
+    }
+    80%, 92% {
+        transform: rotate(-18deg);
+    }
+}
+
+@keyframes hulkMouth {
+    0%, 75%, 97%, 100% {
+        height: 0;
+        border-top-width: 0;
+        border-bottom-width: 0;
+    }
+    80%, 92% {
+        height: 16px;
+        border-top-width: 3px;
+        border-bottom-width: 2px;
+    }
+}
+
+@keyframes sceneShake {
+    0%, 78%, 94%, 100% {
+        transform: translate(0, 0);
+    }
+    80% { transform: translate(-6px, 4px); }
+    82% { transform: translate(6px, -4px); }
+    84% { transform: translate(-5px, -3px); }
+    86% { transform: translate(5px, 4px); }
+    88% { transform: translate(-6px, 2px); }
+    90% { transform: translate(6px, -3px); }
+    92% { transform: translate(-3px, 2px); }
+}
+
+@media (max-width: 500px) {
+    .scene {
+        transform: scale(0.7);
+    }
+}

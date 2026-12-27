@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>task2</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+</head>
+<body data-page="news">
+    <nav class="top-nav">
+        <a href="index.html">Задание 1</a>
+        <a href="news.html" class="active">Задание 2</a>
+        <a href="schedule.html">Расписание</a>
+    </nav>
+
+    <main class="page-wrap">
+        <h1>Новости</h1>
+        <div class="toolbar">
+            <input type="text" id="newsQuery" placeholder="Поиск по тексту новостей (можно несколько слов)..." />
+            <select id="newsSort" aria-label="Сортировка новостей">
+                <option value="dateDesc">Сначала новые</option>
+                <option value="dateAsc">Сначала старые</option>
+                <option value="titleAsc">По названию (А–Я)</option>
+                <option value="titleDesc">По названию (Я–А)</option>
+            </select>
+            <button type="button" class="btn" id="newsSearchBtn">Найти</button>
+        </div>
+        <p class="info-line" id="newsInfo"></p>
+        <div id="newsList"></div>
+        <div class="pagination" id="newsPagination"></div>
+    </main>
+
+    <div class="modal-backdrop" id="newsModal">
+        <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="news-date" id="modalDate"></div>
+            <p id="modalBody"></p>
+        </div>
+    </div>
+</body>
+</html>

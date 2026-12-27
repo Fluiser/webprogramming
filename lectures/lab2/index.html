@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <title>Document tik-tak-toe</title>
+</head>
+<body>
+  <div class="container">
+    <div class="controls">
+      <label>
+        Player 1:
+        <select id="AvatarX">
+          <option value="X">X</option>
+          <option value="❌">❌</option>
+          <option value="🐱">🐱</option>
+          <option value="🔥">🔥</option>
+          <option value="⭐">⭐</option>
+        </select>
+      </label>
+      <label>
+        Player2:
+        <select id="AvatarO">
+          <option value="O">O</option>
+          <option value="⭕">⭕</option>
+          <option value="🐱">🐱</option>
+          <option value="🔥">🔥</option>
+          <option value="⭐">⭐</option>
+        </select>
+      </label>
+      <button id="ThemeToggle">Theme</button>
+    </div>
+
+    <div class="scoreboard">
+      <span>Player1 (<b id="LabelX">X</b>): <b id="ScoreX">0</b></span>
+      <span>Player2 (<b id="LabelO">O</b>): <b id="ScoreO">0</b></span>
+    </div>
+
+    <div class="status" id="statusText">Ходит: X</div>
+
+    <div class="board" id="Board">
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+    </div>
+
+    <button class="new-game-btn" id="newButton">New game</button>
+  </div>
+
+  <div class="winning-message" id="winmessage">
+    <div data-winning-message-text></div>
+    <button id="restartButton">Restart</button>
+  </div>
+</body>
+</html>

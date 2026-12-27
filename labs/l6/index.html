@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>task1</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+</head>
+<body data-page="search">
+    <nav class="top-nav">
+        <a href="index.html" class="active">Задание 1</a>
+        <a href="news.html">Задание 2</a>
+        <a href="schedule.html">Расписание</a>
+    </nav>
+
+    <main class="page-wrap">
+        <h1>Поиск пользователей (AJAX)</h1>
+        <div class="toolbar">
+            <input type="text" id="nickQuery" placeholder="Поиск по одному или нескольким словам..." />
+            <select id="nickSort" aria-label="Сортировка">
+                <option value="asc">Сортировка: А–Я</option>
+                <option value="desc">Сортировка: Я–А</option>
+            </select>
+            <button type="button" class="btn" id="nickSearchBtn">Найти</button>
+        </div>
+        <p class="info-line" id="nickInfo"></p>
+        <ul class="result-list" id="nickList"></ul>
+        <button type="button" class="btn btn-secondary" id="nickLoadMore" style="display:none;">
+            Загрузить ещё (10)
+        </button>
+    </main>
+</body>
+</html>

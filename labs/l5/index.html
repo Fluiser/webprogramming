@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>js</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <h1>Интерактивные компоненты на чистом JavaScript</h1>
+
+        <section class="component" id="timerSection">
+            <h2>1. Таймер обратного отсчёта</h2>
+            <div class="timer-display" id="timerDisplay">01:00</div>
+            <div class="controls-row">
+                <input type="number" id="timerMinutes" min="0" max="99" value="1" aria-label="Минуты" />
+                <span>мин</span>
+                <input type="number" id="timerSeconds" min="0" max="59" value="0" aria-label="Секунды" />
+                <span>сек</span>
+            </div>
+            <div class="controls-row">
+                <button type="button" id="timerStart">Старт</button>
+                <button type="button" id="timerPause">Пауза</button>
+                <button type="button" id="timerReset">Сброс</button>
+            </div>
+            <p class="status-text" id="timerStatus"></p>
+        </section>
+
+        <section class="component" id="accordionSection">
+            <h2>2. Аккордеон с сортировкой и сменой порядка</h2>
+            <div class="controls-row">
+                <button type="button" id="sortAsc">Сортировать А–Я</button>
+                <button type="button" id="sortDesc">Сортировать Я–А</button>
+            </div>
+            <div class="accordion" id="accordionList">
+                <div class="accordion-item" data-title="Введение в JavaScript">
+                    <div class="accordion-header">
+                        <span class="accordion-title">Введение в JavaScript</span>
+                        <div class="accordion-actions">
+                            <button type="button" class="move-up" title="Переместить вверх">↑</button>
+                            <button type="button" class="move-down" title="Переместить вниз">↓</button>
+                        </div>
+                    </div>
+                    <div class="accordion-body">
+                        JavaScript используется для создания интерактивных элементов интерфейса прямо в браузере.
+                    </div>
+                </div>
+
+                <div class="accordion-item" data-title="Работа с DOM">
+                    <div class="accordion-header">
+                        <span class="accordion-title">Работа с DOM</span>
+                        <div class="accordion-actions">
+                            <button type="button" class="move-up" title="Переместить вверх">↑</button>
+                            <button type="button" class="move-down" title="Переместить вниз">↓</button>
+                        </div>
+                    </div>
+                    <div class="accordion-body">
+                        DOM позволяет находить HTML-элементы, менять их содержимое, классы и порядок в дереве документа.
+                    </div>
+                </div>
+
+                <div class="accordion-item" data-title="Асинхронность и таймеры">
+                    <div class="accordion-header">
+                        <span class="accordion-title">Асинхронность и таймеры</span>
+                        <div class="accordion-actions">
+                            <button type="button" class="move-up" title="Переместить вверх">↑</button>
+                            <button type="button" class="move-down" title="Переместить вниз">↓</button>
+                        </div>
+                    </div>
+                    <div class="accordion-body">
+                        Функции setTimeout и setInterval позволяют выполнять код с задержкой или через равные интервалы.
+                    </div>
+                </div>
+
+                <div class="accordion-item" data-title="События браузера">
+                    <div class="accordion-header">
+                        <span class="accordion-title">События браузера</span>
+                        <div class="accordion-actions">
+                            <button type="button" class="move-up" title="Переместить вверх">↑</button>
+                            <button type="button" class="move-down" title="Переместить вниз">↓</button>
+                        </div>
+                    </div>
+                    <div class="accordion-body">
+                        Обработчики событий реагируют на клики, ввод текста, нажатия клавиш и другие действия пользователя.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="component" id="sliderSection">
+            <h2>3. Слайдер изображений</h2>
+            <div class="slider">
+                <div class="slider-track" id="sliderTrack">
+                    <img src="https://placehold.co/640x300/2563eb/ffffff?text=Слайд+1" alt="Слайд 1" class="slide active" />
+                    <img src="https://placehold.co/640x300/0f766e/ffffff?text=Слайд+2" alt="Слайд 2" class="slide" />
+                    <img src="https://placehold.co/640x300/b45309/ffffff?text=Слайд+3" alt="Слайд 3" class="slide" />
+                    <img src="https://placehold.co/640x300/7c3aed/ffffff?text=Слайд+4" alt="Слайд 4" class="slide" />
+                </div>
+                <div class="slider-controls">
+                    <button type="button" id="sliderPrev">← Назад</button>
+                    <div class="slider-dots" id="sliderDots"></div>
+                    <button type="button" id="sliderNext">Вперёд →</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="component" id="tabsSection">
+            <h2>4. Вкладки (Tab-панель)</h2>
+            <div class="tabs-nav" id="tabsNav">
+                <button type="button" class="tab-btn active" data-tab="tab1">HTML</button>
+                <button type="button" class="tab-btn" data-tab="tab2">CSS</button>
+                <button type="button" class="tab-btn" data-tab="tab3">JavaScript</button>
+            </div>
+            <div class="tabs-content">
+                <div class="tab-panel active" id="tab1">
+                    HTML отвечает за структуру и семантику веб-страницы.
+                </div>
+                <div class="tab-panel" id="tab2">
+                    CSS задаёт внешний вид, цвета, сетку и адаптивность элементов.
+                </div>
+                <div class="tab-panel" id="tab3">
+                    JavaScript добавляет интерактивность и динамическую логику.
+                </div>
+            </div>
+        </section>
+
+        <section class="component" id="todoSection">
+            <h2>5. To-Do список</h2>
+            <form class="controls-row" id="todoForm">
+                <input type="text" id="todoInput" placeholder="Введите новую задачу..." required />
+                <button type="submit">Добавить</button>
+            </form>
+            <ul class="todo-list" id="todoList"></ul>
+        </section>
+
+        <section class="component" id="randomSection">
+            <h2>6. Генератор случайных чисел</h2>
+            <div class="controls-row">
+                <label for="randMin">От:</label>
+                <input type="number" id="randMin" value="1" />
+                <label for="randMax">До:</label>
+                <input type="number" id="randMax" value="100" />
+                <button type="button" id="randBtn">Сгенерировать</button>
+            </div>
+            <div class="random-result" id="randResult">—</div>
+        </section>
+
+        <section class="component" id="dropdownSection">
+            <h2>7. Выпадающее меню</h2>
+            <div class="dropdown" id="dropdown">
+                <button type="button" class="dropdown-toggle" id="dropdownToggle">
+                    Выберите категорию ▾
+                </button>
+                <ul class="dropdown-menu" id="dropdownMenu">
+                    <li class="dropdown-item" data-value="Фронтенд">Фронтенд</li>
+                    <li class="dropdown-item" data-value="Бэкенд">Бэкенд</li>
+                    <li class="dropdown-item" data-value="Базы данных">Базы данных</li>
+                    <li class="dropdown-item" data-value="Тестирование">Тестирование</li>
+                </ul>
+            </div>
+            <p class="status-text" id="dropdownStatus">Выбрано: ничего</p>
+        </section>
+    </main>
+</body>
+</html>

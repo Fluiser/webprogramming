@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d9381e" />
+    <title>Пицца Пепперони</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="pwa.js" defer></script>
+</head>
+<body class="page">
+    <header class="header">
+        <div class="header__inner">
+            <a href="catalog.html" class="header__logo">← Назад в меню</a>
+            <nav class="header__links">
+                <a href="cart.html" class="header__link">Корзина</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page__content">
+        <article class="product-detail">
+            <img src="https://placehold.co/640x360/d9381e/ffffff?text=Пицца+Пепперони" alt="Пицца Пепперони" class="product-detail__img" />
+            <div class="product-detail__body">
+                <h1 class="product-detail__title">Пицца Пепперони</h1>
+                <p class="product-detail__price">590 ₽</p>
+                <p>Классическая пицца на хрустящем тонком тесте с фирменным томатным соусом, тягучей моцареллой и пикантными ломтиками пепперони.</p>
+
+                <ul class="product-detail__list">
+                    <li>Диаметр: 30 см (вес 580 г)</li>
+                    <li>Тесто: традиционное или тонкое</li>
+                    <li>Время приготовления: 12 минут</li>
+                </ul>
+
+                <form action="cart.html" method="get" class="form">
+                    <div class="form__group">
+                        <label for="pizzaSize" class="form__label">Размер</label>
+                        <select id="pizzaSize" class="form__select">
+                            <option value="25">25 см — 460 ₽</option>
+                            <option value="30" selected>30 см — 590 ₽</option>
+                            <option value="35">35 см — 760 ₽</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="button button--primary button--full">Добавить в корзину</button>
+                </form>
+            </div>
+        </article>
+    </main>
+
+    <nav class="tabbar" aria-label="Нижняя навигация">
+        <ul class="tabbar__list">
+            <li><a href="index.html" class="tabbar__link"><span class="tabbar__icon">🏠</span>Главная</a></li>
+            <li><a href="catalog.html" class="tabbar__link tabbar__link--active"><span class="tabbar__icon">🍕</span>Меню</a></li>
+            <li><a href="cart.html" class="tabbar__link"><span class="tabbar__icon">🛒</span>Корзина</a></li>
+            <li><a href="contacts.html" class="tabbar__link"><span class="tabbar__icon">📍</span>Контакты</a></li>
+        </ul>
+    </nav>
+</body>
+</html>

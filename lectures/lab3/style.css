@@ -1,0 +1,73 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap");
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+h1 {
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+canvas {
+    background-color: #ffffff;
+    border: 2px solid #1e293b;
+    cursor: crosshair;
+}
+
+.toolbox {
+    background-color: #1e293b;
+    border: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.75rem;
+    gap: 0.4rem;
+}
+
+.toolbox > * {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: none;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 0.25rem;
+    height: 44px;
+    min-width: 44px;
+    cursor: pointer;
+}
+
+.toolbox > span {
+    cursor: default;
+}
+
+#colorPreview {
+    font-size: 0.85rem;
+    padding: 0 0.5rem;
+}
+
+.toolbox button.active {
+    background-color: #38bdf8;
+    color: #ffffff;
+}
+
+.toolbox > *:last-child {
+    margin-left: auto;
+}

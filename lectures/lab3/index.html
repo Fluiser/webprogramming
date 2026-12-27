@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Drawing App</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <h1>Drawing App</h1>
+        <canvas id="canvas" width="800" height="400"></canvas>
+        <div class="toolbox" id="toolbox">
+            <button id="decrease" title="(key -)">-</button>
+            <span id="size" title="Size">15</span>
+            <button id="increase" title="(key +)">+</button>
+
+            <input type="color" id="color" value="#2563eb" title="Pick color" />
+            <span id="colorPreview" title="Color">C</span>
+
+            <button id="shape" title="Circle/Rectangle">●</button>
+            <button id="eraser" title="Erase">[X]</button>
+
+            <button id="undo" title="Undo"><-</button>
+            <button id="redo" title="redo">-></button>
+
+            <button id="save" title="Save">💾</button>
+            <button id="clear" title="clear">🗑️</button>
+        </div>
+    </body>
+</html>

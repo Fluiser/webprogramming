@@ -1,0 +1,143 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f5;
+}
+
+.dots-box {
+    width: 210px;
+    height: 270px;
+    background-color: #000000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ffffff;
+}
+
+.dot-1 {
+    animation: dot1 9s ease-in-out infinite;
+}
+
+.dot-2 {
+    animation: dot2 9s ease-in-out infinite;
+}
+
+.dot-3 {
+    animation: dot3 9s ease-in-out infinite;
+}
+
+.dot-4 {
+    animation: dot4 9s ease-in-out infinite;
+}
+
+.dot-5 {
+    animation: dot5 9s ease-in-out infinite;
+}
+
+.dot-6 {
+    animation: dot6 9s ease-in-out infinite;
+}
+
+.dot-7 {
+    animation: dot7 9s ease-in-out infinite;
+}
+
+@keyframes dot1 {
+    0%, 100% { transform: translateX(-24px); }
+    12% { transform: translateX(24px); }
+    26% { transform: translateX(-24px); }
+    42% { transform: translateX(14px); }
+    55% { transform: translateX(24px); }
+    65% { transform: translateX(0); }
+    75% { transform: translateX(-24px); }
+    85% { transform: translateX(0); }
+    96% { transform: translateX(-24px); }
+}
+
+@keyframes dot2 {
+    0%, 100% { transform: translateX(24px); }
+    12% { transform: translateX(-24px); }
+    26% { transform: translateX(24px); }
+    42% { transform: translateX(-14px); }
+    55% { transform: translateX(12px); }
+    65% { transform: translateX(21px); }
+    75% { transform: translateX(-12px); }
+    85% { transform: translateX(-21px); }
+    96% { transform: translateX(24px); }
+}
+
+@keyframes dot3 {
+    0%, 100% { transform: translateX(-24px); }
+    12% { transform: translateX(24px); }
+    26% { transform: translateX(-24px); }
+    42% { transform: translateX(14px); }
+    55% { transform: translateX(-12px); }
+    65% { transform: translateX(21px); }
+    75% { transform: translateX(12px); }
+    85% { transform: translateX(-21px); }
+    96% { transform: translateX(-24px); }
+}
+
+@keyframes dot4 {
+    0%, 100% { transform: translateX(24px); }
+    12% { transform: translateX(-24px); }
+    26% { transform: translateX(24px); }
+    42% { transform: translateX(-14px); }
+    55% { transform: translateX(-24px); }
+    65% { transform: translateX(0); }
+    75% { transform: translateX(24px); }
+    85% { transform: translateX(0); }
+    96% { transform: translateX(24px); }
+}
+
+@keyframes dot5 {
+    0%, 100% { transform: translateX(-24px); }
+    12% { transform: translateX(24px); }
+    26% { transform: translateX(-24px); }
+    42% { transform: translateX(14px); }
+    55% { transform: translateX(-12px); }
+    65% { transform: translateX(-21px); }
+    75% { transform: translateX(12px); }
+    85% { transform: translateX(21px); }
+    96% { transform: translateX(-24px); }
+}
+
+@keyframes dot6 {
+    0%, 100% { transform: translateX(24px); }
+    12% { transform: translateX(-24px); }
+    26% { transform: translateX(24px); }
+    42% { transform: translateX(-14px); }
+    55% { transform: translateX(12px); }
+    65% { transform: translateX(-21px); }
+    75% { transform: translateX(-12px); }
+    85% { transform: translateX(21px); }
+    96% { transform: translateX(24px); }
+}
+
+@keyframes dot7 {
+    0%, 100% { transform: translateX(-24px); }
+    12% { transform: translateX(24px); }
+    26% { transform: translateX(-24px); }
+    42% { transform: translateX(14px); }
+    55% { transform: translateX(24px); }
+    65% { transform: translateX(0); }
+    75% { transform: translateX(-24px); }
+    85% { transform: translateX(0); }
+    96% { transform: translateX(-24px); }
+}

@@ -1,0 +1,165 @@
+*, *::after, *::before {
+    box-sizing: border-box;
+  }
+  
+  :root {
+    --cell-size: min(26vw, 100px);
+    --bg-color: #f4f6f9;
+    --board-bg: #ffffff;
+    --cell-bg: #eef2f7;
+    --cell-hover: #dfe6ef;
+    --text-color: #222222;
+    --x-color: #e63946;
+    --o-color: #1d70b8;
+    --btn-bg: #222222;
+    --btn-text: #ffffff;
+  }
+  
+  body.dark {
+    --bg-color: #121212;
+    --board-bg: #1e1e1e;
+    --cell-bg: #2a2a2a;
+    --cell-hover: #383838;
+    --text-color: #f1f1f1;
+    --x-color: #ff6b6b;
+    --o-color: #4dabf7;
+    --btn-bg: #f1f1f1;
+    --btn-text: #121212;
+  }
+  
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+  }
+  
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.95rem;
+  }
+  
+  .controls select,
+  .controls button,
+  .new-game-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  
+  .scoreboard {
+    display: flex;
+    gap: 24px;
+    font-size: 1.05rem;
+  }
+  
+  .status {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+  
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, var(--cell-size));
+    gap: 8px;
+    padding: 10px;
+    background-color: var(--board-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  }
+  
+  .cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background-color: var(--cell-bg);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: calc(var(--cell-size) * 0.6);
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s;
+  }
+  
+  .cell:not(.x):not(.circle):hover {
+    background-color: var(--cell-hover);
+  }
+  
+  .cell.x,
+  .cell.circle {
+    cursor: not-allowed;
+  }
+  
+  .cell.x {
+    color: var(--x-color);
+  }
+  
+  .cell.circle {
+    color: var(--o-color);
+  }
+  
+  .mark {
+    display: inline-block;
+    animation: PopIn 0.22s ease-out;
+  }
+  
+  @keyframes PopIn {
+    from {
+      transform: scale(0.2);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  .winning-message {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: clamp(2rem, 8vw, 4rem);
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .winning-message button {
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    cursor: pointer;
+  }
+  
+  .winning-message.show {
+    display: flex;
+  }

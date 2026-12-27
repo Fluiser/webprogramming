@@ -1,0 +1,271 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    line-height: 1.5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+}
+
+.component {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+input[type="text"],
+input[type="number"] {
+    padding: 7px 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+input[type="number"] {
+    width: 80px;
+}
+
+input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+}
+
+button {
+    padding: 7px 13px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+.status-text {
+    font-size: 0.9rem;
+    color: #475569;
+    margin-top: 6px;
+}
+
+.timer-display {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.accordion-item {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background-color: #f8fafc;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.accordion-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.accordion-actions button {
+    padding: 3px 8px;
+    background-color: #64748b;
+    font-size: 0.85rem;
+}
+
+.accordion-actions button:hover {
+    background-color: #334155;
+}
+
+.accordion-body {
+    display: none;
+    padding: 10px 12px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.92rem;
+}
+
+.accordion-item.open .accordion-body {
+    display: block;
+}
+
+.slider-track {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: auto;
+}
+
+.slide.active {
+    display: block;
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.slider-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.slider-dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #cbd5e1;
+}
+
+.slider-dot.active {
+    background-color: #2563eb;
+}
+
+.tabs-nav {
+    display: flex;
+    gap: 6px;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 12px;
+}
+
+.tab-btn {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    border-radius: 6px 6px 0 0;
+}
+
+.tab-btn.active {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.tab-panel {
+    display: none;
+    padding: 6px 2px;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+.todo-list {
+    list-style: none;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+
+.todo-text {
+    cursor: pointer;
+    flex: 1;
+}
+
+.todo-item.done .todo-text {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.todo-delete {
+    background-color: #dc2626;
+    padding: 4px 9px;
+}
+
+.todo-delete:hover {
+    background-color: #b91c1c;
+}
+
+.random-result {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2563eb;
+    margin-top: 6px;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 200px;
+    list-style: none;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.dropdown.open .dropdown-menu {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    background-color: #eff6ff;
+}

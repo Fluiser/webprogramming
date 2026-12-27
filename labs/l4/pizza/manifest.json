@@ -1,0 +1,25 @@
+{
+    "name": "ПиццаМастер — Доставка пиццы",
+    "short_name": "ПиццаМастер",
+    "description": "PWA-приложение для быстрого заказа горячей пиццы",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#fff8f2",
+    "theme_color": "#d9381e",
+    "icons": [
+        {
+            "src": "icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

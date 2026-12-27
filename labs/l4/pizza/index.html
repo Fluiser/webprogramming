@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d9381e" />
+    <title>Главная</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="pwa.js" defer></script>
+</head>
+<body class="page">
+    <header class="header">
+        <div class="header__inner">
+            <a href="index.html" class="header__logo">🍕 ПиццаМастер</a>
+            <nav class="header__links" aria-label="Дополнительные разделы">
+                <a href="team.html" class="header__link">Команда</a>
+                <a href="coming-soon.html" class="header__link">Скоро</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page__content">
+        <section class="install-banner install-banner--hidden" id="installBanner" aria-label="Установка приложения">
+            <div>
+                <p class="install-banner__title">Установить ПиццаМастер</p>
+                <p class="install-banner__text">Быстрый заказ пиццы прямо с экрана телефона</p>
+            </div>
+            <div class="install-banner__actions">
+                <button type="button" class="button button--primary" id="installBtn">Установить</button>
+                <button type="button" class="button button--ghost" id="closeInstallBtn">✕</button>
+            </div>
+        </section>
+
+        <section class="hero">
+            <h1 class="hero__title">Горячая пицца за 30 минут</h1>
+            <p class="hero__text">Выпекаем на камне из живого теста. Доставка по всему городу бесплатно от 900 ₽.</p>
+            <a href="catalog.html" class="button button--light">Выбрать пиццу</a>
+        </section>
+
+        <section class="section">
+            <div class="section__header">
+                <h2 class="section__title">Категории</h2>
+                <a href="catalog.html" class="section__more">Все →</a>
+            </div>
+            <div class="slider">
+                <a href="catalog.html" class="slider__item">
+                    <img src="https://placehold.co/240x140/d9381e/ffffff?text=Классика" alt="Классическая пицца" class="slider__img" />
+                    <span class="slider__label">Классика</span>
+                </a>
+                <a href="catalog.html" class="slider__item">
+                    <img src="https://placehold.co/240x140/e85d04/ffffff?text=Мясные" alt="Мясная пицца" class="slider__img" />
+                    <span class="slider__label">Мясные</span>
+                </a>
+                <a href="catalog.html" class="slider__item">
+                    <img src="https://placehold.co/240x140/f48c06/ffffff?text=Сырные" alt="Сырная пицца" class="slider__img" />
+                    <span class="slider__label">Сырные</span>
+                </a>
+                <a href="catalog.html" class="slider__item">
+                    <img src="https://placehold.co/240x140/9d0208/ffffff?text=Острые" alt="Острая пицца" class="slider__img" />
+                    <span class="slider__label">Острые</span>
+                </a>
+                <a href="catalog.html" class="slider__item">
+                    <img src="https://placehold.co/240x140/386641/ffffff?text=Вегетарианские" alt="Вегетарианская пицца" class="slider__img" />
+                    <span class="slider__label">Овощные</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section__header">
+                <h2 class="section__title">Отзывы — Сторис</h2>
+            </div>
+            <div class="stories">
+                <article class="stories__card">
+                    <img src="https://placehold.co/120x120/d9381e/ffffff?text=Анна" alt="Отзыв Анны" class="stories__avatar" />
+                    <h3 class="stories__name">Анна</h3>
+                    <p class="stories__quote">«Привезли за 24 минуты, сыр тянется идеально!»</p>
+                </article>
+                <article class="stories__card">
+                    <img src="https://placehold.co/120x120/e85d04/ffffff?text=Игорь" alt="Отзыв Игоря" class="stories__avatar" />
+                    <h3 class="stories__name">Игорь</h3>
+                    <p class="stories__quote">«Лучшая Пепперони на тонком тесте в городе.»</p>
+                </article>
+                <article class="stories__card">
+                    <img src="https://placehold.co/120x120/386641/ffffff?text=Ольга" alt="Отзыв Ольги" class="stories__avatar" />
+                    <h3 class="stories__name">Ольга</h3>
+                    <p class="stories__quote">«Удобное приложение, заказываем каждую пятницу.»</p>
+                </article>
+                <article class="stories__card">
+                    <img src="https://placehold.co/120x120/6a040f/ffffff?text=Денис" alt="Отзыв Дениса" class="stories__avatar" />
+                    <h3 class="stories__name">Денис</h3>
+                    <p class="stories__quote">«Комбо из 3 пицц спасло вечер с друзьями.»</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="countdown">
+                <h2 class="countdown__title">До конца акции «2 пиццы по цене 1»</h2>
+                <div class="countdown__grid">
+                    <div class="countdown__unit">
+                        <span class="countdown__num">02</span>
+                        <span class="countdown__label">Дня</span>
+                    </div>
+                    <div class="countdown__unit">
+                        <span class="countdown__num">14</span>
+                        <span class="countdown__label">Часов</span>
+                    </div>
+                    <div class="countdown__unit">
+                        <span class="countdown__num">35</span>
+                        <span class="countdown__label">Минут</span>
+                    </div>
+                    <div class="countdown__unit">
+                        <span class="countdown__num">40</span>
+                        <span class="countdown__label">Секунд</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section__header">
+                <h2 class="section__title">Популярные пиццы</h2>
+                <a href="catalog.html" class="section__more">Каталог →</a>
+            </div>
+            <div class="product-list">
+                <article class="product-card">
+                    <img src="https://placehold.co/400x260/d9381e/ffffff?text=Пепперони" alt="Пицца Пепперони" class="product-card__img" />
+                    <div class="product-card__body">
+                        <h3 class="product-card__title">Пепперони</h3>
+                        <p class="product-card__desc">Пикантная пепперони, моцарелла, томатный соус.</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">590 ₽</span>
+                            <a href="product.html" class="button button--primary">Выбрать</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://placehold.co/400x260/f48c06/ffffff?text=4+Сыра" alt="Пицца Четыре сыра" class="product-card__img" />
+                    <div class="product-card__body">
+                        <h3 class="product-card__title">Четыре сыра</h3>
+                        <p class="product-card__desc">Моцарелла, чеддер, пармезан, дорблю, сливочный соус.</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">640 ₽</span>
+                            <a href="product.html" class="button button--primary">Выбрать</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section card">
+            <h2 class="section__title" style="margin-bottom: 10px;">Обратная связь</h2>
+            <form action="#" method="post" class="form">
+                <div class="form__group">
+                    <label for="fbName" class="form__label">Имя</label>
+                    <input type="text" id="fbName" class="form__input" placeholder="Ваше имя" required />
+                </div>
+                <div class="form__group">
+                    <label for="fbPhone" class="form__label">Телефон или Email</label>
+                    <input type="text" id="fbPhone" class="form__input" placeholder="+7 (999) 000-00-00" required />
+                </div>
+                <div class="form__group">
+                    <label for="fbMsg" class="form__label">Сообщение</label>
+                    <textarea id="fbMsg" rows="3" class="form__textarea" placeholder="Ваш вопрос или отзыв" required></textarea>
+                </div>
+                <button type="submit" class="button button--primary button--full">Отправить</button>
+            </form>
+        </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Нижняя навигация">
+        <ul class="tabbar__list">
+            <li><a href="index.html" class="tabbar__link tabbar__link--active"><span class="tabbar__icon">🏠</span>Главная</a></li>
+            <li><a href="catalog.html" class="tabbar__link"><span class="tabbar__icon">🍕</span>Меню</a></li>
+            <li><a href="cart.html" class="tabbar__link"><span class="tabbar__icon">🛒</span>Корзина</a></li>
+            <li><a href="contacts.html" class="tabbar__link"><span class="tabbar__icon">📍</span>Контакты</a></li>
+        </ul>
+    </nav>
+</body>
+</html>

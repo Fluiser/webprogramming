@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d9381e" />
+    <title>Каталог</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="pwa.js" defer></script>
+</head>
+<body class="page">
+    <header class="header">
+        <div class="header__inner">
+            <a href="index.html" class="header__logo">ПиццаМастер</a>
+            <nav class="header__links">
+                <a href="team.html" class="header__link">Команда</a>
+                <a href="coming-soon.html" class="header__link">Скоро</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page__content">
+        <section class="section">
+            <div class="section__header">
+                <h1 class="section__title">Меню пицц</h1>
+            </div>
+            <div class="product-list">
+                <article class="product-card">
+                    <img src="https://placehold.co/400x260/d9381e/ffffff?text=Пепперони" alt="Пепперони" class="product-card__img" />
+                    <div class="product-card__body">
+                        <h2 class="product-card__title">Пепперони</h2>
+                        <p class="product-card__desc">30 см · пепперони, моцарелла, томатный соус.</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">590 ₽</span>
+                            <a href="product.html" class="button button--primary">Открыть</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://placehold.co/400x260/f48c06/ffffff?text=4+Сыра" alt="Четыре сыра" class="product-card__img" />
+                    <div class="product-card__body">
+                        <h2 class="product-card__title">Четыре сыра</h2>
+                        <p class="product-card__desc">30 см · 4 вида сыра, сливочный соус.</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">640 ₽</span>
+                            <a href="product.html" class="button button--primary">Открыть</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://placehold.co/400x260/386641/ffffff?text=Маргарита" alt="Маргарита" class="product-card__img" />
+                    <div class="product-card__body">
+                        <h2 class="product-card__title">Маргарита</h2>
+                        <p class="product-card__desc">30 см · томаты, моцарелла, свежий базилик.</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">490 ₽</span>
+                            <a href="product.html" class="button button--primary">Открыть</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://placehold.co/400x260/9d0208/ffffff?text=Мясная+BBQ" alt="Мясная BBQ" class="product-card__img" />
+                    <div class="product-card__body">
+                        <h2 class="product-card__title">Мясная BBQ</h2>
+                        <p class="product-card__desc">30 см · бекон, цыплёнок, красный лук, соус барбекю.</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">680 ₽</span>
+                            <a href="product.html" class="button button--primary">Открыть</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://placehold.co/400x260/e85d04/ffffff?text=Гавайская" alt="Гавайская" class="product-card__img" />
+                    <div class="product-card__body">
+                        <h2 class="product-card__title">Гавайская</h2>
+                        <p class="product-card__desc">30 см · ветчина, сладкий ананас, моцарелла.</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">560 ₽</span>
+                            <a href="product.html" class="button button--primary">Открыть</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://placehold.co/400x260/6a040f/ffffff?text=Дьябло" alt="Дьябло" class="product-card__img" />
+                    <div class="product-card__body">
+                        <h2 class="product-card__title">Дьябло</h2>
+                        <p class="product-card__desc">30 см · чоризо, халапеньо, томатный соус.</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">650 ₽</span>
+                            <a href="product.html" class="button button--primary">Открыть</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Нижняя навигация">
+        <ul class="tabbar__list">
+            <li><a href="index.html" class="tabbar__link"><span class="tabbar__icon">🏠</span>Главная</a></li>
+            <li><a href="catalog.html" class="tabbar__link tabbar__link--active"><span class="tabbar__icon">🍕</span>Меню</a></li>
+            <li><a href="cart.html" class="tabbar__link"><span class="tabbar__icon">🛒</span>Корзина</a></li>
+            <li><a href="contacts.html" class="tabbar__link"><span class="tabbar__icon">📍</span>Контакты</a></li>
+        </ul>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>ToDo App</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <button type="button" id="themeBtn" class="theme-btn" onclick="toggleTheme()">
+            Тёмная тема
+        </button>
+
+        <h2 class="title">Если это не вредит, то это фича.</h2>
+        <h2 id="showCounter">0/0</h2>
+
+        <form id="form">
+            <div class="input-row">
+                <input
+                    type="text"
+                    id="input"
+                    class="input"
+                    placeholder="Enter your problem"
+                    autocomplete="off"
+                />
+                <select id="category" class="category-select">
+                    <option value="Project">Project</option>
+                    <option value="Front">Front</option>
+                    <option value="Back">Back</option>
+                    <option value="Another">Another</option>
+                </select>
+            </div>
+            <div class="controls">
+                <div class="filters">
+                    <button type="button" class="filter-btn" data-filter="all" onclick="filter_click('all')">Все</button>
+                    <button type="button" class="filter-btn" data-filter="active" onclick="filter_click('active')">Новые</button>
+                    <button type="button" class="filter-btn" data-filter="completed" onclick="filter_click('completed')">Исправленые</button>
+                </div>
+            </div>
+            <ul class="todos" id="todos"></ul>
+        </form>
+    </body>
+</html>

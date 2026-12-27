@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d9381e" />
+    <title>Оформление заказа</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="pwa.js" defer></script>
+</head>
+<body class="page">
+    <header class="header">
+        <div class="header__inner">
+            <a href="cart.html" class="header__logo">← Назад в корзину</a>
+        </div>
+    </header>
+
+    <main class="page__content">
+        <h1 class="section__title" style="margin-bottom: 12px;">Оформление заказа</h1>
+
+        <section class="card">
+            <form action="#" method="post" class="form">
+                <div class="form__group">
+                    <label for="orderName" class="form__label">Имя получателя</label>
+                    <input type="text" id="orderName" class="form__input" placeholder="Иван" required />
+                </div>
+                <div class="form__group">
+                    <label for="orderPhone" class="form__label">Телефон</label>
+                    <input type="tel" id="orderPhone" class="form__input" placeholder="+7 (999) 123-45-67" required />
+                </div>
+                <div class="form__group">
+                    <label for="orderAddress" class="form__label">Адрес доставки</label>
+                    <input type="text" id="orderAddress" class="form__input" placeholder="Улица, дом, квартира" required />
+                </div>
+                <div class="form__group">
+                    <label for="orderPay" class="form__label">Способ оплаты</label>
+                    <select id="orderPay" class="form__select">
+                        <option value="card">Картой курьеру</option>
+                        <option value="cash">Наличными курьеру</option>
+                        <option value="online">Онлайн-оплата</option>
+                    </select>
+                </div>
+                <div class="form__group">
+                    <label for="orderNote" class="form__label">Комментарий курьеру</label>
+                    <textarea id="orderNote" rows="2" class="form__textarea" placeholder="Код домофона, этаж"></textarea>
+                </div>
+                <div class="summary">
+                    <span>К оплате</span>
+                    <span>1 230 ₽</span>
+                </div>
+                <button type="submit" class="button button--primary button--full">Подтвердить заказ</button>
+            </form>
+        </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Нижняя навигация">
+        <ul class="tabbar__list">
+            <li><a href="index.html" class="tabbar__link"><span class="tabbar__icon">🏠</span>Главная</a></li>
+            <li><a href="catalog.html" class="tabbar__link"><span class="tabbar__icon">🍕</span>Меню</a></li>
+            <li><a href="cart.html" class="tabbar__link tabbar__link--active"><span class="tabbar__icon">🛒</span>Корзина</a></li>
+            <li><a href="contacts.html" class="tabbar__link"><span class="tabbar__icon">📍</span>Контакты</a></li>
+        </ul>
+    </nav>
+</body>
+</html>

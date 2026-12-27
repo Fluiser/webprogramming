@@ -1,0 +1,3 @@
+XAMPP,
+"manjaro"
+:800

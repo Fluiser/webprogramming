@@ -1,0 +1,549 @@
+// Подключение шрифтов Google Fonts
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap");
+
+// Переменные
+$font-heading: "Montserrat", sans-serif;
+$font-body: "Open Sans", sans-serif;
+
+$color-primary: #2563eb;
+$color-primary-dark: #1d4ed8;
+$color-accent: #38bdf8;
+$color-dark: #0f172a;
+$color-dark-soft: #1e293b;
+$color-text: #1e293b;
+$color-text-muted: #334155;
+$color-bg: #f1f5f9;
+$color-surface: #f8fafc;
+$color-white: #ffffff;
+$color-border: #cbd5e1;
+$color-border-light: #e2e8f0;
+$color-success: #16a34a;
+$color-danger: #dc2626;
+$color-danger-bg: #fef2f2;
+
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 10px;
+$bp-mobile: 768px;
+
+// Миксины
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin card-shadow {
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+// 1. Универсальный селектор
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+// 2. Селектор по тегу и псевдокласс :lang()
+html:lang(ru) {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: $font-body;
+    line-height: 1.6;
+    color: $color-text;
+    background-color: $color-bg;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4 {
+    font-family: $font-heading;
+    color: $color-dark;
+    margin-bottom: 0.75rem;
+}
+
+// Комбинаторы соседних (A + B) и общих родственных (A ~ B) элементов
+h2 + p {
+    font-size: 1.05rem;
+    color: $color-text-muted;
+}
+
+h3 ~ p {
+    margin-bottom: 0.75rem;
+}
+
+// 3. Селектор по идентификатору + position: sticky
+#main-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: $color-dark;
+    color: $color-white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+// 4. Селекторы по классу и вложенность
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.9rem 1.25rem;
+}
+
+.logo {
+    font-family: $font-heading;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: $color-white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+// Комбинаторы: дочерний (A > B) и потомков (A B)
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    > li {
+        position: relative;
+    }
+
+    a {
+        &:link,
+        &:visited {
+            color: $color-border;
+            text-decoration: none;
+            padding: 0.45rem 0.8rem;
+            border-radius: $radius-sm;
+            display: inline-block;
+            transition: background-color 0.2s, color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        &:not(.active-link):hover {
+            background-color: $color-dark-soft;
+            color: $color-white;
+        }
+
+        &:active {
+            transform: scale(0.97);
+        }
+
+        &.active-link {
+            background-color: $color-primary;
+            color: $color-white;
+            font-weight: 600;
+        }
+    }
+}
+
+main {
+    flex: 1;
+}
+
+.card {
+    background-color: $color-white;
+    border-radius: $radius-lg;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    @include card-shadow;
+}
+
+// Позиционирование: static
+.static-box {
+    position: static;
+    border-left: 4px solid $color-primary;
+    padding-left: 1rem;
+    margin: 1rem 0;
+}
+
+// Псевдоэлементы ::before и ::first-letter
+.section-title::before {
+    content: "▪ ";
+    color: $color-primary;
+}
+
+.lead-text::first-letter {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: $color-primary;
+    float: left;
+    line-height: 1;
+    margin-right: 0.35rem;
+}
+
+// 5. Селекторы по атрибуту
+a[href^="http"]::after {
+    content: " ↗";
+    font-size: 0.8em;
+    color: $color-primary;
+}
+
+[data-note="important"] {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 1rem;
+    border-radius: $radius-md;
+}
+
+// Галерея + position: relative и absolute
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.photo-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: $radius-md;
+    background-color: $color-surface;
+    border: 1px solid $color-border-light;
+
+    img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        display: block;
+    }
+
+    figcaption {
+        padding: 0.65rem 0.8rem;
+        font-size: 0.9rem;
+        color: $color-text-muted;
+    }
+}
+
+.photo-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(15, 23, 42, 0.8);
+    color: $color-white;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+}
+
+// События + :first-child, :last-child
+.events-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+.event-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid $color-border-light;
+
+    &:first-child {
+        padding-top: 0;
+    }
+
+    &:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+}
+
+mark {
+    background-color: #fef08a;
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+}
+
+// Таблица истории + :nth-child(even)
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background-color: $color-white;
+
+    caption {
+        font-weight: 700;
+        text-align: left;
+        margin-bottom: 0.6rem;
+        color: $color-dark;
+    }
+
+    th,
+    td {
+        padding: 0.8rem;
+        border: 1px solid $color-border;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    thead th {
+        background-color: $color-dark-soft;
+        color: $color-white;
+    }
+
+    tbody tr {
+        &:nth-child(even) {
+            background-color: $color-surface;
+        }
+
+        &:hover {
+            background-color: #e0f2fe;
+        }
+    }
+
+    tfoot td {
+        background-color: $color-bg;
+        font-weight: 600;
+    }
+}
+
+// Списки и детали + :nth-of-type(odd)
+dl {
+    dt {
+        font-weight: 700;
+        margin-top: 0.75rem;
+
+        &:nth-of-type(odd) {
+            color: $color-primary-dark;
+        }
+    }
+
+    dd {
+        margin-left: 1rem;
+        color: $color-text-muted;
+    }
+}
+
+details {
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    padding: 0.75rem 1rem;
+    margin-top: 0.75rem;
+    background-color: $color-surface;
+
+    summary {
+        cursor: pointer;
+        font-weight: 600;
+    }
+}
+
+.map-frame {
+    width: 100%;
+    height: 380px;
+    border: 2px solid $color-border;
+    border-radius: $radius-md;
+    margin-top: 1rem;
+}
+
+// Страница разработчика: обтекание float + shape-outside
+.dev-photo {
+    float: left;
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 50%;
+    shape-outside: circle(50%);
+    margin: 0 1.5rem 1rem 0;
+    border: 4px solid $color-primary;
+}
+
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+// Диаграмма навыков
+.skill-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.skill-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.skill-track {
+    width: 100%;
+    height: 24px;
+    background-color: $color-border-light;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+}
+
+.skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $color-primary, $color-accent);
+    border-radius: 999px;
+    color: $color-white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 0.65rem;
+}
+
+// Форма обратной связи + валидация CSS
+form {
+    fieldset {
+        border: 1px solid $color-border;
+        border-radius: $radius-md;
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+    }
+
+    legend {
+        font-weight: 700;
+        padding: 0 0.5rem;
+        color: $color-dark;
+    }
+}
+
+.form-group {
+    margin-bottom: 1rem;
+
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.35rem;
+    }
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 2px solid $color-border;
+    border-radius: $radius-sm;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+
+    &::placeholder {
+        color: #94a3b8;
+    }
+
+    &:focus {
+        outline: none;
+        border-color: $color-primary;
+        background-color: $color-surface;
+    }
+}
+
+input,
+textarea {
+    &:required:valid {
+        border-color: $color-success;
+    }
+
+    &:required:not(:placeholder-shown):invalid {
+        border-color: $color-danger;
+        background-color: $color-danger-bg;
+    }
+}
+
+.btn {
+    background-color: $color-primary;
+    color: $color-white;
+    border: none;
+    padding: 0.75rem 1.4rem;
+    border-radius: $radius-sm;
+    font-family: $font-heading;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: $color-primary-dark;
+    }
+
+    &:disabled {
+        background-color: #94a3b8;
+        cursor: not-allowed;
+    }
+}
+
+// Кнопка «Наверх» — position: fixed
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: $color-primary;
+    color: $color-white;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    z-index: 90;
+    @include flex-center;
+
+    &:hover {
+        background-color: $color-primary-dark;
+    }
+}
+
+footer {
+    background-color: $color-dark;
+    color: $color-border;
+    padding: 1.5rem 0;
+    margin-top: auto;
+
+    address {
+        font-style: normal;
+        font-size: 0.9rem;
+        margin-top: 0.4rem;
+    }
+}
+
+// Адаптивность
+@media (max-width: $bp-mobile) {
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dev-photo {
+        float: none;
+        display: block;
+        margin: 0 auto 1rem;
+    }
+}

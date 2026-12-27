@@ -1,0 +1,141 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f5;
+}
+
+.menu-box {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    background-color: #2c2c2c;
+    overflow: hidden;
+    animation: bgChange 5s ease-in-out infinite;
+}
+
+.circle-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.circle-path {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 3;
+    stroke-dasharray: 516;
+    stroke-dashoffset: 516;
+    animation: drawCircle 5s ease-in-out infinite;
+}
+
+.line {
+    position: absolute;
+    left: 55px;
+    width: 110px;
+    height: 4px;
+    background-color: #d9487b;
+    border-radius: 2px;
+    transform-origin: center;
+}
+
+.line-top {
+    top: 66px;
+    animation: topLine 5s ease-in-out infinite;
+}
+
+.line-middle {
+    top: 108px;
+    animation: middleLine 5s ease-in-out infinite;
+}
+
+.line-bottom {
+    top: 150px;
+    animation: bottomLine 5s ease-in-out infinite;
+}
+
+@keyframes topLine {
+    0%, 10% {
+        transform: translateY(0) rotate(0deg) scaleX(1);
+        background-color: #d9487b;
+    }
+    30% {
+        transform: translateY(42px) rotate(45deg) scaleX(0.76);
+        background-color: #d9487b;
+    }
+    55%, 75% {
+        transform: translateY(42px) rotate(45deg) scaleX(0.76);
+        background-color: #ffffff;
+    }
+    92%, 100% {
+        transform: translateY(0) rotate(0deg) scaleX(1);
+        background-color: #d9487b;
+    }
+}
+
+@keyframes bottomLine {
+    0%, 10% {
+        transform: translateY(0) rotate(0deg) scaleX(1);
+        background-color: #d9487b;
+    }
+    30% {
+        transform: translateY(-42px) rotate(-45deg) scaleX(0.76);
+        background-color: #d9487b;
+    }
+    55%, 75% {
+        transform: translateY(-42px) rotate(-45deg) scaleX(0.76);
+        background-color: #ffffff;
+    }
+    92%, 100% {
+        transform: translateY(0) rotate(0deg) scaleX(1);
+        background-color: #d9487b;
+    }
+}
+
+@keyframes middleLine {
+    0%, 10% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    28%, 78% {
+        transform: translateX(150px);
+        opacity: 0;
+    }
+    92%, 100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes drawCircle {
+    0%, 30% {
+        stroke-dashoffset: 516;
+    }
+    52%, 75% {
+        stroke-dashoffset: 0;
+    }
+    88%, 100% {
+        stroke-dashoffset: 516;
+    }
+}
+
+@keyframes bgChange {
+    0%, 42% {
+        background-color: #2c2c2c;
+    }
+    58%, 75% {
+        background-color: #a82d63;
+    }
+    92%, 100% {
+        background-color: #2c2c2c;
+    }
+}

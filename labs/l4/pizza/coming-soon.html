@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d9381e" />
+    <title>Скоро будет</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="pwa.js" defer></script>
+</head>
+<body class="page">
+    <header class="header">
+        <div class="header__inner">
+            <a href="index.html" class="header__logo">🍕 ПиццаМастер</a>
+            <nav class="header__links">
+                <a href="team.html" class="header__link">Команда</a>
+                <a href="coming-soon.html" class="header__link header__link--active">Скоро</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page__content">
+        <section class="card coming-soon">
+            <span class="coming-soon__badge">Скоро запуск</span>
+            <h1 class="coming-soon__title">Конструктор собственной пиццы</h1>
+            <p class="coming-soon__text">Совсем скоро вы сможете собирать пиццу из двух половинок и выбирать дополнительные бортики прямо в приложении.</p>
+
+            <div class="countdown" style="margin-bottom: 16px;">
+                <div class="countdown__grid">
+                    <div class="countdown__unit">
+                        <span class="countdown__num">12</span>
+                        <span class="countdown__label">Дней</span>
+                    </div>
+                    <div class="countdown__unit">
+                        <span class="countdown__num">08</span>
+                        <span class="countdown__label">Часов</span>
+                    </div>
+                    <div class="countdown__unit">
+                        <span class="countdown__num">20</span>
+                        <span class="countdown__label">Минут</span>
+                    </div>
+                </div>
+            </div>
+
+            <form action="#" method="post" class="form">
+                <div class="form__group">
+                    <input type="email" class="form__input" placeholder="Оставьте email, чтобы узнать первым" required />
+                </div>
+                <button type="submit" class="button button--primary button--full">Уведомить меня</button>
+            </form>
+        </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Нижняя навигация">
+        <ul class="tabbar__list">
+            <li><a href="index.html" class="tabbar__link"><span class="tabbar__icon">🏠</span>Главная</a></li>
+            <li><a href="catalog.html" class="tabbar__link"><span class="tabbar__icon">🍕</span>Меню</a></li>
+            <li><a href="cart.html" class="tabbar__link"><span class="tabbar__icon">🛒</span>Корзина</a></li>
+            <li><a href="contacts.html" class="tabbar__link"><span class="tabbar__icon">📍</span>Контакты</a></li>
+        </ul>
+    </nav>
+</body>
+</html>

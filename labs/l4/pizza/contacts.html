@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d9381e" />
+    <title>Контакты</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="pwa.js" defer></script>
+</head>
+<body class="page">
+    <header class="header">
+        <div class="header__inner">
+            <a href="index.html" class="header__logo">🍕 ПиццаМастер</a>
+            <nav class="header__links">
+                <a href="team.html" class="header__link">Команда</a>
+                <a href="coming-soon.html" class="header__link">Скоро</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page__content">
+        <h1 class="section__title" style="margin-bottom: 12px;">Контакты</h1>
+
+        <section class="card">
+            <p><strong>Адрес пиццерии:</strong> ул. Центральная, д. 25</p>
+            <p><strong>Телефон доставки:</strong> +7 (999) 555-35-35</p>
+            <p><strong>Режим работы:</strong> ежедневно с 0:00 до 23:00</p>
+            <p><strong>Email:</strong> info@localhost</p>
+        </section>
+
+        <section class="card">
+            <h2 class="section__title" style="margin-bottom: 10px;">Написать нам</h2>
+            <form action="#" method="post" class="form">
+                <div class="form__group">
+                    <label for="cName" class="form__label">Имя</label>
+                    <input type="text" id="cName" class="form__input" placeholder="Ваше имя" required />
+                </div>
+                <div class="form__group">
+                    <label for="cText" class="form__label">Сообщение</label>
+                    <textarea id="cText" rows="3" class="form__textarea" placeholder="Ваш вопрос" required></textarea>
+                </div>
+                <button type="submit" class="button button--primary button--full">Отправить</button>
+            </form>
+        </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Нижняя навигация">
+        <ul class="tabbar__list">
+            <li><a href="index.html" class="tabbar__link"><span class="tabbar__icon">🏠</span>Главная</a></li>
+            <li><a href="catalog.html" class="tabbar__link"><span class="tabbar__icon">🍕</span>Меню</a></li>
+            <li><a href="cart.html" class="tabbar__link"><span class="tabbar__icon">🛒</span>Корзина</a></li>
+            <li><a href="contacts.html" class="tabbar__link tabbar__link--active"><span class="tabbar__icon">📍</span>Контакты</a></li>
+        </ul>
+    </nav>
+</body>
+</html>
